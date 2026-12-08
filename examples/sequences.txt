@@ -1,0 +1,5 @@
+# one sequence per line (one-letter codes, 2-10 residues, containing C)
+CAS
+CPL
+ASC
+VVC

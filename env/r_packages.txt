@@ -1,0 +1,27 @@
+# R packages used by the R scripts in this repository, with the versions used (figures: R 4.5.2; edgelist and network-statistics job scripts load R 4.3.3).
+# package	version
+bigmemory	4.6.1
+bio3d	2.4-2
+cowplot	1.2.0
+doParallel	1.0.16
+dplyr	1.1.4
+ergm	4.9.0
+ergm.components	0.4
+ergm.multi	0.3.0
+foreach	1.5.2
+geometry	0.4.5
+ggplot2	4.0.1
+igraph	2.2.1
+MASS	7.3-65
+network	1.19.0
+orca	1.1-3
+patchwork	1.3.2
+plotly	4.12.0
+png	0.1-8
+ragg	1.5.0
+Rcpp	1.1.1
+readr	2.1.6
+scales	1.4.0
+sna	2.6
+SOMMD	0.1.2
+tidyr	1.3.2

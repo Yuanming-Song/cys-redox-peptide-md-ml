@@ -1,0 +1,18 @@
+# machine-specific settings
+config/paths.local.yml
+# Zenodo data (see README) and generated outputs
+external/*
+!external/README.md
+figures/out/
+logs/**
+!logs/**/
+!logs/**/.gitkeep
+# R / Python
+.Rhistory
+.RData
+Rplots.pdf
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# workflow outputs
+runs*/

@@ -1,0 +1,9 @@
+id	gro	xtc	fa	fb
+CAS_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_A_S/C_A_S_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_A_S/C_A_S_CG_md.xtc	350	351
+CAS_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_A_S/C_A_S_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_A_S/C_A_S_CG_md.xtc	360	361
+CPL_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_P_L/C_P_L_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_P_L/C_P_L_CG_md.xtc	343	344
+CPL_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_P_L/C_P_L_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_P_L/C_P_L_CG_md.xtc	304	305
+ASC_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C3/A_S_C/A_S_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C3/A_S_C/A_S_C_CG_md.xtc	356	357
+ASC_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C3/A_S_C/A_S_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C3/A_S_C/A_S_C_CG_md.xtc	332	333
+VVC_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C3/V_V_C/V_V_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C3/V_V_C/V_V_C_CG_md.xtc	335	336
+VVC_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C3/V_V_C/V_V_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C3/V_V_C/V_V_C_CG_md.xtc	358	359

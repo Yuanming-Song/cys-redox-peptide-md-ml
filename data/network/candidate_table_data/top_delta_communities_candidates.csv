@@ -1,0 +1,26 @@
+Sequence,PeptideLength,Monomer Communities,Dimer Communities,Delta Communities
+CS,Dipeptide,35,14,-21
+CH,Dipeptide,28,8,-20
+SC,Dipeptide,31,11,-20
+CY,Dipeptide,29,9,-20
+TC,Dipeptide,33,13,-20
+CNL,Tripeptide,37,8,-29
+CQA,Tripeptide,37,9,-28
+ACA,Tripeptide,37,10,-27
+CVQ,Tripeptide,35,8,-27
+CQV,Tripeptide,36,9,-27
+CNQ,Tripeptide,39,12,-27
+CQM,Tripeptide,37,10,-27
+CDT,Tripeptide,36,9,-27
+CAS,Tripeptide,32,6,-26
+CQG,Tripeptide,36,11,-25
+CDNM,Tetrapeptide,43,14,-29
+GQAC,Tetrapeptide,39,10,-29
+EMGC,Tetrapeptide,40,12,-28
+CANK,Tetrapeptide,45,18,-27
+CQAQ,Tetrapeptide,35,8,-27
+CAAA,Tetrapeptide,35,9,-26
+QNPC,Tetrapeptide,38,12,-26
+CETA,Tetrapeptide,35,9,-26
+CANN,Tetrapeptide,39,13,-26
+MDAC,Tetrapeptide,38,13,-25

@@ -1,0 +1,10 @@
+#!/bin/bash
+#SBATCH -J pcaasm
+#SBATCH -p standard
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=64G
+#SBATCH --time=3:00:00
+#SBATCH -o logs/nhm/pca_assembly_full_%j.out
+source "${CYS_REPO:-.}/config/paths.sh"   # defines CYS_REPO, tool paths and the Slurm account
+module load R/4.5.2
+Rscript ${CYS_REPO}/nhm/analysis/nhm_pca_assembly_full.R

@@ -1,0 +1,23 @@
+{
+  "global_quantile_thresholds": {
+    "q25_abs_dedge": 0.14,
+    "q75_abs_dedge": 0.796666666666667,
+    "n_sequences_pooled": 20967
+  },
+  "test_sequences": {
+    "iter1": 1197,
+    "iter2": 1949,
+    "total": 3146
+  },
+  "group_counts": {
+    "Q1": 809,
+    "Q4+": 768,
+    "Q4-": 8,
+    "middle": 1561
+  },
+  "ig_steps": 50,
+  "label_range_for_scaling": [
+    -0.94,
+    2.90333333333333
+  ]
+}

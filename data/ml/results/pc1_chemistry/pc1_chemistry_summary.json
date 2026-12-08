@@ -1,0 +1,33 @@
+{
+  "pc1_explained_variance_ratio": 0.1893100142478943,
+  "pc2_explained_variance_ratio": 0.15449632704257965,
+  "pc1_sign_flipped": false,
+  "sign_convention": "positive PC1 = \u0394Edge-promoting",
+  "corr_PC1_TrueDEdge_per_seq": 0.6444992806741318,
+  "r2_PC1_TrueDEdge_per_seq": 0.41537932278947326,
+  "corr_meanPC1_meanDEdge_residues": 0.7936016558880679,
+  "r2_meanPC1_meanDEdge_residues": 0.6298035882282833,
+  "n_test": 3146,
+  "residues_sorted_by_PC1": [
+    "W",
+    "F",
+    "Y",
+    "K",
+    "H",
+    "R",
+    "S",
+    "T",
+    "L",
+    "I",
+    "P",
+    "C",
+    "V",
+    "M",
+    "G",
+    "N",
+    "A",
+    "Q",
+    "D",
+    "E"
+  ]
+}

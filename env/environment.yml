@@ -1,0 +1,18 @@
+# Python environment for ml/, figures/*.py and review_tests/*.py
+# Create with:  conda env create -f env/environment.yml
+name: cys-peptide
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9.21
+  - numpy=1.26.4
+  - pandas=2.2.3
+  - scipy=1.13.1
+  - scikit-learn=1.6.1
+  - matplotlib=3.9.4
+  - pip=25.0.1
+  - pip:
+      - torch==1.13.1
+      - networkx==3.2.1
+      - pillow==11.1.0

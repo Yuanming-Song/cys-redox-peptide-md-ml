@@ -1,0 +1,13 @@
+id	gro	xtc	fa	fb	frame_j
+CH_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Dipeptide/MARTINI21/Dipeptide_mon_C1/C_H/C_H_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Dipeptide/MARTINI21/Dipeptide_mon_C1/C_H/C_H_CG_md.xtc	356	357	158
+CH_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Dipeptide/MARTINI21/Dipeptide_dis_C1/C_H/C_H_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Dipeptide/MARTINI21/Dipeptide_dis_C1/C_H/C_H_CG_md.xtc	346	347	148
+CAS_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_A_S/C_A_S_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_A_S/C_A_S_CG_md.xtc	350	351	152
+CAS_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_A_S/C_A_S_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_A_S/C_A_S_CG_md.xtc	360	361	162
+CAAA_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_mon_C1/C_A_A_A/C_A_A_A_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_mon_C1/C_A_A_A/C_A_A_A_CG_md.xtc	358	359	160
+CAAA_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_dis_C1/C_A_A_A/C_A_A_A_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_dis_C1/C_A_A_A/C_A_A_A_CG_md.xtc	369	370	171
+INAC_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_mon_C4/I_N_A_C/I_N_A_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_mon_C4/I_N_A_C/I_N_A_C_CG_md.xtc	345	346	147
+INAC_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_dis_C4/I_N_A_C/I_N_A_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_dis_C4/I_N_A_C/I_N_A_C_CG_md.xtc	328	329	130
+CFF_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_F_F/C_F_F_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_mon_C1/C_F_F/C_F_F_CG_md.xtc	343	344	145
+CFF_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_F_F/C_F_F_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tripeptide/MARTINI22/Tripeptide_dis_C1/C_F_F/C_F_F_CG_md.xtc	324	325	126
+EEAC_monomer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_mon_C4/E_E_A_C/E_E_A_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_mon_C4/E_E_A_C/E_E_A_C_CG_md.xtc	346	347	148
+EEAC_dimer	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_dis_C4/E_E_A_C/E_E_A_C_CG_md.gro	/dfs9/tw/yuanmis1/mrsec/ML-MD-Peptide/Tetrapeptide/MARTINI22/Tetrapeptide_dis_C4/E_E_A_C/E_E_A_C_CG_md.xtc	319	320	121

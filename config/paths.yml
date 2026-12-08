@@ -1,0 +1,14 @@
+# Machine-specific settings, read by config/paths.sh, config/paths.R and config/paths.py.
+# Put your values in config/paths.local.yml (same keys); that file overrides this one and stays out of git.
+# Environment variables with the same names in upper case and a CYS_ prefix (e.g. CYS_R_LIBS) override both.
+slurm_account: ""        # Slurm account used by the job scripts
+r_libs: ""               # extra R library directory, prepended to .libPaths()
+conda_sh: ""             # conda activation script, e.g. <anaconda>/etc/profile.d/conda.sh
+conda_env: ""            # conda environment built from env/environment.yml
+vmd: "vmd"               # VMD executable (system building, frame extraction)
+martinize: "martinize.py" # martinize.py for MARTINI 2.2 (run with python2.7)
+charmm_toppar: ""        # CHARMM36 topology directory with top_all36_prot.rtf (all-atom peptide building)
+gmx: "gmx"               # GROMACS binary
+md_modules: ""           # environment modules loaded before the MD steps, e.g. "gromacs/2022.1/gcc.8.4.0 python/2.7.17"
+martinize_python: "python2.7" # Python 2 interpreter for martinize.py
+r_module: ""             # environment module loaded before R steps, e.g. "R/4.5.2"
