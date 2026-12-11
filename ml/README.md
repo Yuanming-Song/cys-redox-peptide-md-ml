@@ -7,7 +7,7 @@ python ml/predict.py --seqs CAS DCMF KLVCF --out predictions.csv
 python ml/predict.py --input my_sequences.txt --attribution --out predictions.csv
 ```
 
-- Weights: `external/ml/models/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt` (Zenodo); pass `--weights` for others.
+- Weights: `external/transformer/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt` (Zenodo `05_transformer.tar.gz`); pass `--weights` for others.
 - Output range: the model maps its sigmoid output onto the label range of its training set
   (`--label-range-csv`, default the Iteration 2 training labels; `--label-range-json` for models from `retrain.py`).
 - `--attribution` adds integrated gradients (zero-embedding baseline, 50 steps; `IG_<pos>` signed, `IGmag_<pos>`

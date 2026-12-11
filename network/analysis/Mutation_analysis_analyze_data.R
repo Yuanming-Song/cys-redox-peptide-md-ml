@@ -20,7 +20,7 @@ residues <- c("A", "F", "G", "H", "I", "K", "L", "M", "N", "P", "Q", "R", "S", "
 if (loadnetstat) {
   cat("Loading tripeptide network stats...\n")
   #Load the network stats data
-  load(file.path(REPO, "external/edgelist/Tripeptide/tripeptide_network_stats_single_node.rda"))
+  load(file.path(REPO, "external/network/statistics/Tripeptide/tripeptide_network_stats_single_node.rda"))
   
   # Combine monomer and dimer data
   combined_df_ddedge_tripep_mon<-c()
@@ -148,7 +148,7 @@ if (loadnetstat) {
   
   # Load and combine data for each C position
   for(pos in c_positions) {
-    rda_file <- paste0(file.path(REPO, "external/edgelist/Tetrapeptide/tetrapeptide_network_stats_C"), pos, "_single_node.rda")
+    rda_file <- paste0(file.path(REPO, "external/network/statistics/Tetrapeptide/tetrapeptide_network_stats_C"), pos, "_single_node.rda")
     if(file.exists(rda_file)) {
       load(rda_file)
       pos_data <- rbind(final_results[[1]], final_results[[2]])

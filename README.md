@@ -1,14 +1,16 @@
 # Redox-responsive assembly of cysteine peptides: simulation, network and machine-learning code
 
 This repository holds the code and processed data behind the paper on how disulfide dimerization changes the
-aggregation of short cysteine-containing peptides. Coarse-grained (MARTINI 2.2) simulations of every di- and
+aggregation of short cysteine-containing peptides. Coarse-grained MARTINI simulations (2.1 for dipeptides, 2.2 for
+tri- and tetrapeptides) of every di- and
 tripeptide and of the tetrapeptides, as monomers and as disulfide-linked dimers, give contact networks of the
 aggregates. ΔEdge, the change in intermolecular contacts on dimerization, ranks the redox response of each sequence.
 Network Hamiltonian models (NHMs; exponential-family random graph models) describe how dimerization changes the
 network structure, and a transformer encoder predicts ΔEdge from sequence and extends the screen beyond the
 simulated set.
 
-Zenodo data record: DOI 10.5281/zenodo.XXXXXXX (contact edgelists, NHM fits, NHM database, trained transformer).
+Zenodo data record: DOI [10.5281/zenodo.25088727](https://doi.org/10.5281/zenodo.25088727) (final MD frames, network statistics, ΔEdge per sequence,
+NHM fits and database, trained transformer; file list in `external/README.md`).
 
 ## Run the workflow on your own peptides
 
@@ -53,7 +55,7 @@ shows a complete worked example with the expected output.
 2. Install the R packages in `env/r_packages.txt` (R 4.5).
 3. Copy `config/paths.yml` to `config/paths.local.yml` and fill in the Slurm account, R library and module, conda
    environment, GROMACS binary and modules, VMD, martinize.py with its Python 2 interpreter, and the CHARMM36 topology folder.
-4. Download the Zenodo archives and unpack them under `external/` (layout in `external/README.md`).
+4. Download the Zenodo files and unpack the archives under `external/` (layout in `external/README.md`).
 5. Run every script from the repository root. Shell and Slurm scripts read `config/paths.sh`; R scripts read
    `config/paths.R`, which defines `REPO`. Submit Slurm scripts from the root with `sbatch -A <account> <script>`.
 
@@ -64,8 +66,8 @@ shows a complete worked example with the expected output.
 | Output (figures/out/) | Script | Inputs |
 |---|---|---|
 | `fig1_network_metrics` | `figures/fig1_network_metrics.R` | `data/network/additional_states_last50/additional_states_last50_combined.csv` |
-| `fig2_nhm_ab`, `figS_nhm_pca` | `figures/fig2_nhm.R` | `external/nhm/NHM_out/{monomer,dimer}/` |
-| `fig3_stats_networks` | `figures/fig3_stats_networks.R` | `data/graphs/cases/`, `external/edgelist/Tripeptide/tripeptide_network_stats_single_node.rda` |
+| `fig2_nhm_ab`, `figS_nhm_pca` | `figures/fig2_nhm.R` | `external/NHM/parameters/{monomer,dimer}/` |
+| `fig3_stats_networks` | `figures/fig3_stats_networks.R` | `data/graphs/cases/`, `external/network/statistics/Tripeptide/tripeptide_network_stats_single_node.rda` |
 | `fig5_edges_mutation` | `figures/fig5_edges_mutation.R` | `data/network/candidate_table_data/dedge_source.csv`, `data/network/mutation_analysis_analyzed_data.rda` |
 | `fig6_af_validation` | `figures/fig6_af_validation.R` | `data/ml/iteration{1,2}/training/Sequential_Peptides_edges/` |
 | `fig6g_pc1_chemistry` | `figures/fig6g_pc1_chemistry.py` | `data/ml/results/pc1_chemistry/per_residue_pc.csv` |
@@ -73,7 +75,7 @@ shows a complete worked example with the expected output.
 | `figS3_topology` | `figures/figS3_topology.R` | `data/network/topology_last50/topology_fractions_last50.csv` |
 | `figS_noise`, `figS_aggregates` | `figures/figS_noise_aggregates.R` | `data/review_tests/noise_floor/noise_per_sequence.csv`, `data/review_tests/aggregates/c3_tiers.csv` |
 | `ml/effective_dim_overlay_logx` | `figures/figS_effective_dim.py` | `data/ml/results/effective_dimensionality/effective_dim_curves.csv` |
-| `Edge_comparison_single_vs_non` | `figures/figS_edge_comparison_single_vs_non.R` | `external/edgelist/Tripeptide/tripeptide_network_stats{,_single_node}.rda` |
+| `Edge_comparison_single_vs_non` | `figures/figS_edge_comparison_single_vs_non.R` | `external/network/statistics/Tripeptide/tripeptide_network_stats{,_single_node}.rda` |
 | `Edge_definition_comparison` | `figures/figS_edge_definition_comparison.R` | (schematic) |
 
 ## Reproduce the paper's population-wide analyses
@@ -87,7 +89,8 @@ The population-wide scripts that produced the paper's data run in this order; ea
    sequence; results go to `data/ap/`.
 3. **Contact networks** (`network/edgelist/`): `getEdge_<length>_martini.R` writes per-sequence edgelists for every frame
    (one node per peptide chain), `combine_edge_*.R` combines them, `network_stats_*.R` computes the sufficient statistics
-   (job scripts in `network/edgelist/jobs/`).
+   (job scripts in `network/edgelist/jobs/`). The ΔEdge and mutation analyses read the network statistics from
+   `external/network/statistics/<Length>/`; copy newly computed statistics there to use them.
 4. **Monomer pair-edge correction** (`network/pair_edge_correction/`): `make_manifest.R` lists the monomer edgelists,
    `clean_array_job.sh` runs `clean_monomer_pair_edges.R`, `compile_records.R` collects the records,
    `final_edges_job.sh` counts final-frame monomer edges, `submit_sufficient_stats.sh` recomputes the network statistics,
@@ -97,10 +100,11 @@ The population-wide scripts that produced the paper's data run in this order; ea
    computes single-substitution changes, and the `topology_last50_*` and `additional_states_last50_*` scripts compute
    topology classes and network metrics over the final 50% of each trajectory.
 6. **NHMs** (`nhm/fit/`): `batch_random_analysis.sh` submits `sequence_nhm_analysis.R` for each sequence and state; fits go
-   to `external/nhm/NHM_out/`. `nhm/analysis/` summarizes them.
+   to `external/nhm/NHM_out/`. `nhm/analysis/` and the figures read the fits from `external/NHM/parameters/`; place new
+   fits there to use them.
 7. **Transformer** (`ml/scripts/run_all.slurm`, GPU): builds the 70/15/15 splits, trains Iteration 1 and the Iteration 2
    curriculum model, then runs integrated gradients, PC1 residue chemistry, effective dimensionality and the embedding
-   probe. The final model is `external/ml/models/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt`.
+   probe. The final model is `external/transformer/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt`.
 8. **Robustness tests** (`review_tests/`): ΔEdge noise floor (`noise_floor/`) and aggregate tiers (`aggregates/`).
 9. **Figures**: `figures/run_figures.sh`.
 

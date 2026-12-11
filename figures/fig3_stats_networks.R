@@ -1,7 +1,7 @@
 # Figure 3: sufficient statistics vs aggregation propensity (AP) for all tripeptides (final frame), with four cases
 # (CAS strong, CPL median, ASC weak, VVC reverse) colour-coded and shown as real-space networks.
 # Network block: base graphics (figures/graphs/plot_realspace_tiers.R draw()) placed as a 600 dpi raster.
-# Inputs: data/graphs/cases/, external/edgelist/Tripeptide/tripeptide_network_stats_single_node.rda.   Rscript figures/fig3_stats_networks.R
+# Inputs: data/graphs/cases/, external/network/statistics/Tripeptide/tripeptide_network_stats_single_node.rda.   Rscript figures/fig3_stats_networks.R
 source(file.path(Sys.getenv("CYS_REPO", "."), "config/paths.R"))   # defines REPO and the R library path
 source(file.path(REPO, "figures/common.R")); library(grid)
 base_dir <- file.path(REPO, "data/graphs")
@@ -36,7 +36,7 @@ net_png <- function(file, w, h, byrow_cases) {
   wrap_elements(full = rasterGrob(png::readPNG(file), interpolate = TRUE))
 }
 # ---- statistics data (final frame)
-load(file.path(REPO, "external/edgelist/Tripeptide/tripeptide_network_stats_single_node.rda"))
+load(file.path(REPO, "external/network/statistics/Tripeptide/tripeptide_network_stats_single_node.rda"))
 mon <- do.call(rbind, final_results[[1]]); mon$state <- "monomer"; dim <- do.call(rbind, final_results[[2]]); dim$state <- "dimer"
 x <- rbind(mon, dim); x <- x[!(x$seqname == "TCA" & x$ratio == 100) & x$stat_name != "cycle4" & x$frame == 202, ]
 x$ratio[x$ratio == 100] <- 4; x$seqname <- gsub("_", "", x$seqname)

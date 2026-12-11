@@ -17,6 +17,17 @@ Test sequence: CAS (Cys-Ala-Ser), one of the paper's tripeptides.
 | ML prediction | `python ml/predict.py --seqs DCMF SQTC WACY RNRC PASC CAS --attribution` | predictions for the five Iteration 2 test sequences equal the paper's test predictions (largest difference 1.2×10⁻⁷); IG and rollout columns written for all six |
 | ML retraining | `python ml/retrain.py --labels <2000 paper labels> --out model --epochs 2`, then `ml/predict.py --weights ... --label-range-json ...` | split 1,400/300/300, trained 2 epochs on CPU, wrote the weights and `label_range.json`; `ml/predict.py` loaded them and predicted CAS and KLVCF |
 
+## Released data layout (Zenodo 10.5281/zenodo.25088727)
+
+Run with `external/` in the Zenodo layout (`external/README.md`).
+
+| Test | Command | Result |
+|---|---|---|
+| ML prediction from `external/transformer/` | `python ml/predict.py --seqs DCMF SQTC WACY --attribution` | equal to the paper's test predictions (largest difference 1.2×10⁻⁷) |
+| Final-frame ΔEdge from `external/MD/final_frames/` | `network/run_sequence.sh --seq <S> --monomer-gro ... --dimer-gro ...` for CAS, CPL, VVC | ΔEdge 3.277, 0.780, −2.023; `03_dEdge_per_sequence.csv`: 3.283, 0.780, −2.007 (edge counts within 4 of the trajectory-based values; the released frames carry 0.001 nm coordinates and the exact box) |
+| fig2 from `external/NHM/parameters/` | `Rscript figures/fig2_nhm.R` | `fig2_nhm_ab.png` and `figS_nhm_pca.png` identical (SHA-256) to the earlier runs |
+| fig3 from `external/network/statistics/` | `Rscript figures/fig3_stats_networks.R` | `fig3_stats_networks.pdf` written, same size (1,912,243 bytes) as the manuscript figure |
+
 ## Figure reproduction
 
 Each figure script was run from this repository (`figures/run_figures.sh`, Slurm, R 4.5.2, Python 3.9 environment from

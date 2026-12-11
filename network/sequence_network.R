@@ -2,7 +2,8 @@
 # Called by network/run_sequence.sh (see that script for the options). Paper definitions:
 #   nodes      one node per peptide chain (300 per box); the dimer network also holds the disulfide (S-S) edges
 #   contact    any two beads of different chains within 0.55 nm (network/lib/MARTINIcutoff.R)
-#   frames     every saved frame from --first-frame to the end (paper: frames 200-401 of a 50 ns run)
+#   frames     every saved frame from --first-frame to the end (paper: frames 200-401 of a 50 ns run);
+#              with --monomer-gro/--dimer-gro, the single frame in each .gro file (released final frames)
 #   Delta Edge (dimer edges - monomer edges) / number of chains, in the final frame; *_last50 columns use the mean
 #              over the final 50% of the analysed frames
 # Monomer networks contain intermolecular contacts only (the pair-edge correction of the paper is built in).
@@ -11,7 +12,7 @@ suppressPackageStartupMessages({
   library(bio3d); library(SOMMD); library(Rcpp); library(doParallel); library(network); library(ergm)
 })
 a <- commandArgs(trailingOnly = TRUE)
-opt <- list(seq = NA, monomer_dir = NA, dimer_dir = NA, out = NA, first_frame = NA, cores = NA)
+opt <- list(seq = NA, monomer_dir = NA, dimer_dir = NA, monomer_gro = NA, dimer_gro = NA, out = NA, first_frame = NA, cores = NA)
 for (i in seq(1, length(a), 2)) opt[[gsub("-", "_", sub("^--", "", a[i]))]] <- a[i + 1]
 seq_ <- toupper(gsub("[_ ]", "", opt$seq)); U <- paste(strsplit(seq_, "")[[1]], collapse = "_")
 ncores <- if (!is.na(opt$cores)) as.integer(opt$cores) else as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1"))
@@ -24,6 +25,18 @@ read_run <- function(d) {
   if (!length(gro)) gro <- Sys.glob(file.path(d, "*md*gro")); if (!length(xtc)) xtc <- Sys.glob(file.path(d, "*md*xtc"))
   if (!length(gro) || !length(xtc)) stop("no *md*.gro / *md*.xtc in ", d)
   read.trj(xtc[1], gro[1])
+}
+# One frame from a .gro file (for example external/MD/final_frames/<Length>/<state>/<SEQ>.gro). The box corner is added
+# as one extra point after the peptides so that the box lengths taken from the coordinates equal the .gro box.
+read_gro <- function(f) {
+  l <- readLines(f); n <- as.integer(trimws(l[2])); a <- l[3:(n + 2)]
+  box <- as.numeric(strsplit(trimws(l[n + 3]), "[[:space:]]+")[[1]])[1:3]
+  top <- data.frame(resno = as.integer(substr(a, 1, 5)), resid = trimws(substr(a, 6, 10)), elety = trimws(substr(a, 11, 15)),
+                    stringsAsFactors = FALSE)
+  xyz <- cbind(as.numeric(substr(a, 21, 28)), as.numeric(substr(a, 29, 36)), as.numeric(substr(a, 37, 44)))
+  xyz <- xyz - floor(sweep(xyz, 2, box, "/")) %*% diag(box)    # wrap into the box, as in the trajectory frames
+  top <- rbind(top, data.frame(resno = 0L, resid = "BOX", elety = "BOX")); xyz <- rbind(xyz, box)
+  list(coord = array(xyz, dim = c(nrow(xyz), 3, 1)), top = top)
 }
 edges_of <- function(sim, dimer) {
   nfr <- dim(sim$coord)[3]
@@ -40,8 +53,10 @@ stats_of <- function(el) {
 res <- list()
 for (st in c("monomer", "dimer")) {
   d <- if (st == "monomer") opt$monomer_dir else opt$dimer_dir
+  g <- if (st == "monomer") opt$monomer_gro else opt$dimer_gro
   cat("==", seq_, st, "\n")
-  edgelist <- edges_of(read_run(d), st == "dimer")
+  if (!is.na(g)) opt$first_frame <- 1
+  edgelist <- edges_of(if (!is.na(g)) read_gro(g) else read_run(d), st == "dimer")
   od <- file.path(opt$out, "edgelists", st); dir.create(od, recursive = TRUE, showWarnings = FALSE)
   save(edgelist, file = file.path(od, paste0(U, if (st == "dimer") "_single_node" else "", ".rda")))
   m <- length(edgelist); last <- (m %/% 2 + 1):m

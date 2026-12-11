@@ -50,7 +50,7 @@ def main():
     ap.add_argument("--labels", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--mode", choices=["scratch", "curriculum"], default="scratch")
     ap.add_argument("--epochs", type=int, default=100)
-    ap.add_argument("--prev-model", default=str(ROOT / "external/ml/models/iteration1/Transformer_lr_0.2_bs_1024.pt"))
+    ap.add_argument("--prev-model", default=str(ROOT / "external/transformer/iteration1/Transformer_lr_0.2_bs_1024.pt"))
     ap.add_argument("--old-data", default=str(ROOT / "data/ml/iteration1/training/Sequential_Peptides_edges"))
     a = ap.parse_args()
     out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)

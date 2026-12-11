@@ -17,7 +17,7 @@ source ${CYS_CONDA_SH}
 conda activate ${CYS_CONDA_ENV}
 export PYTHONNOUSERSITE=1
 cd ${CYS_REPO}; D1=data/ml/iteration1/training/Sequential_Peptides_edges; D2=data/ml/iteration2/training/Sequential_Peptides_edges
-python ml/scripts/ig_and_rollout_trainrange.py --ckpt external/ml/models/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt \
+python ml/scripts/ig_and_rollout_trainrange.py --ckpt external/transformer/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt \
   --iter1-train $D1/ddedge_train_seqs.csv --iter1-val $D1/ddedge_valid_seqs.csv --iter1-test $D1/ddedge_test_seqs.csv \
   --iter2-train $D2/dedge_train_seqs.csv --iter2-val $D2/dedge_valid_seqs.csv --iter2-test $D2/dedge_test_seqs.csv \
   --ig-steps 50 --batch-size 32 --output-dir data/ml/results/ig_analysis_trainrange

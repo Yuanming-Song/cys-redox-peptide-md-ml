@@ -7,7 +7,7 @@ import pandas as pd
 ROOT = Path('.')
 EDGE_RDA = ROOT / 'data/network/edge_correlation_analyzed_data.rda'
 EDGE_CSV = ROOT / 'data/network/candidate_table_data/dedge_source.csv'
-NHM_DB = ROOT / 'external/nhm/nhm_analysis.db'
+NHM_DB = ROOT / 'external/NHM/nhm_analysis.db'
 ADDL_CSV = ROOT / 'data/network/additional_states/additional_states_metrics_combined.csv'
 OUT_TEX = ROOT / 'data/network/candidate_tables.tex'
 OUT_DIR = ROOT / 'data/network/candidate_table_data'

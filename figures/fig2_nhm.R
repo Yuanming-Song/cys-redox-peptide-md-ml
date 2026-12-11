@@ -1,12 +1,12 @@
 # Figure 2 (fig2_nhm_ab) and the SI NHM PCA figure (figS_nhm_pca): percentile shifts of the NHM parameters
 # between monomer and dimer aggregation networks (final-row estimates of each fit).
-# Input: external/nhm/NHM_out/{monomer,dimer}/*_nhm_parameters.csv (Zenodo).   Rscript figures/fig2_nhm.R
+# Input: external/NHM/parameters/{monomer,dimer}/*_nhm_parameters.csv (Zenodo).   Rscript figures/fig2_nhm.R
 source(file.path(Sys.getenv("CYS_REPO", "."), "config/paths.R"))   # defines REPO and the R library path
 suppressMessages({library(ggplot2); library(patchwork)})
-v1 <- file.path(REPO, "external/nhm")
+v1 <- file.path(REPO, "external/NHM")
 source(file.path(REPO, "figures/common.R"))
 rd <- function(dir) {
-  f <- list.files(file.path(v1, "NHM_out", dir), pattern = "_nhm_parameters.csv$", full.names = TRUE)
+  f <- list.files(file.path(v1, "parameters", dir), pattern = "_nhm_parameters.csv$", full.names = TRUE)
   x <- do.call(rbind, lapply(f, function(p) { y <- read.csv(p); y[nrow(y), ] })); x$sequence <- gsub("_", "", x$sequence); x
 }
 mon <- rd("monomer"); dim <- rd("dimer")

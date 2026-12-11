@@ -1,13 +1,13 @@
 # NHM summary panels (term selection percentages, percentile NHM distance, PCA of dimer - monomer percentile
-# shifts) from the fits in external/nhm/NHM_out. Its functions are reused by nhm/analysis/nhm_pca_interpret_full.R.
+# shifts) from the fits in external/NHM/parameters. Its functions are reused by nhm/analysis/nhm_pca_interpret_full.R.
 # Rscript nhm/analysis/plot_nhm_fig2_percentile.R
 source(file.path(Sys.getenv("CYS_REPO", "."), "config/paths.R"))   # defines REPO and the R library path
 suppressMessages({library(ggplot2); library(patchwork)})
-v1 <- file.path(REPO, "external/nhm")
+v1 <- file.path(REPO, "external/NHM")
 outdir <- file.path(REPO, "figures/out/nhm")
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 rd <- function(dir) {
-  f <- list.files(file.path(v1, "NHM_out", dir), pattern = "_nhm_parameters.csv$", full.names = TRUE)
+  f <- list.files(file.path(v1, "parameters", dir), pattern = "_nhm_parameters.csv$", full.names = TRUE)
   x <- do.call(rbind, lapply(f, function(p) { y <- read.csv(p); y[nrow(y), ] })); x$sequence <- gsub("_", "", x$sequence); x
 }
 mon <- rd("monomer"); dim <- rd("dimer")

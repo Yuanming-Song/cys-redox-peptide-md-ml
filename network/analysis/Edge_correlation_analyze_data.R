@@ -16,7 +16,7 @@ single_node<-TRUE
 # ============================================================================
 if (loadnetstat && !exists("combined_df_ddedge_dipep")) {
   #Load the network stats data
-  load(file.path(REPO, "external/edgelist/Dipeptide/dipeptide_network_stats_single_node.rda"))
+  load(file.path(REPO, "external/network/statistics/Dipeptide/dipeptide_network_stats_single_node.rda"))
   
   # Combine monomer and dimer data
   combined_df_ddedge_dipep_mon<-c()
@@ -59,7 +59,7 @@ if (exists("combined_df_ddedge_dipep")) {
 # Load and Process Tripeptide Data
 # ============================================================================
 if (loadnetstat && !exists("combined_df_ddedge_tripep")) {
-  base_dir <- file.path(REPO, "external/edgelist/Tripeptide")
+  base_dir <- file.path(REPO, "external/network/statistics/Tripeptide")
     load(file.path(base_dir, "tripeptide_network_stats_single_node.rda"))
     combined_df_ddedge_tripep_mon<-c()
     state<-"monomer"
@@ -108,7 +108,7 @@ if (loadnetstat && !exists("combined_df_netstat_tetra")) {
   c_positions <- c(1,2,3,4)
   
   for(pos in c_positions) {
-    rda_file <- paste0(file.path(REPO, "external/edgelist/Tetrapeptide/tetrapeptide_network_stats_C"), pos, "_single_node.rda")
+    rda_file <- paste0(file.path(REPO, "external/network/statistics/Tetrapeptide/tetrapeptide_network_stats_C"), pos, "_single_node.rda")
     if(file.exists(rda_file)) {
       load(rda_file)
       pos_data <- rbind(final_results[[1]], final_results[[2]])

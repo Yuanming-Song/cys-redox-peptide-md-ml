@@ -9,6 +9,20 @@ network/run_sequence.sh --seq CAS --submit            # as a Slurm job
 network/run_sequence.sh --seq CAS --monomer-dir /data/CAS_mon --dimer-dir /data/CAS_dim --out results/CAS
 ```
 
+## Final frames from Zenodo
+
+The released final frames (`external/MD/final_frames/<Length>/<monomer|dimer>/<SEQ>.gro`) give the final-frame ΔEdge
+of any simulated sequence without the trajectories:
+
+```
+network/run_sequence.sh --seq CAS --out results/CAS \
+    --monomer-gro external/MD/final_frames/Tripeptide/monomer/CAS.gro --dimer-gro external/MD/final_frames/Tripeptide/dimer/CAS.gro
+```
+
+`--monomer-gro` and `--dimer-gro` take any single-frame `.gro` that lists the peptide beads in topology order with the
+box on its last line, for example the last frame of a user trajectory written with `gmx trjconv -dump`. The output row
+has `n_frames` = 1 and the `*_last50` columns equal the final-frame values.
+
 ## Definitions (paper)
 
 - One node per peptide chain (300 per box). Two chains are in contact when any two of their beads are within

@@ -10,7 +10,7 @@ Run from the repository root:
 Inputs
   --seqs / --input    sequences of 2-10 standard residues (one-letter codes); --input is a text file with one
                       sequence per line or a CSV with a column "seq", "Sequence" or "Feature"
-  --weights           model weights                       [external/ml/models/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt]
+  --weights           model weights                       [external/transformer/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt]
   --label-range-csv   training labels that set the output range of the model (the model maps its sigmoid output
                       onto [min, max] of its training labels)  [data/ml/iteration2/training/Sequential_Peptides_edges/dedge_train_seqs.csv]
   --label-range-json  {"min": ..., "max": ...} written by ml/retrain.py (overrides --label-range-csv)
@@ -34,7 +34,7 @@ from models_seq_OG import Transformer          # noqa: E402
 from utils_seq import make_data, src_vocab     # noqa: E402
 from ig_and_rollout import build_args, compute_ig, compute_rollout, terminus_label  # noqa: E402
 
-DEFAULT_WEIGHTS = ROOT / "external/ml/models/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt"
+DEFAULT_WEIGHTS = ROOT / "external/transformer/iteration2/Transformer_curriculum_lr_0.2_bs_1024.pt"
 DEFAULT_RANGE = ROOT / "data/ml/iteration2/training/Sequential_Peptides_edges/dedge_train_seqs.csv"
 
 

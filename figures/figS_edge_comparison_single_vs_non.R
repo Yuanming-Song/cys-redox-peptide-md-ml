@@ -1,5 +1,5 @@
 # SI figure: edge counts with one node per peptide chain vs one node per disulfide-linked dimer (tripeptides).
-# Inputs: external/edgelist/Tripeptide/tripeptide_network_stats{,_single_node}.rda.   Rscript figures/figS_edge_comparison_single_vs_non.R
+# Inputs: external/network/statistics/Tripeptide/tripeptide_network_stats{,_single_node}.rda.   Rscript figures/figS_edge_comparison_single_vs_non.R
 source(file.path(Sys.getenv("CYS_REPO", "."), "config/paths.R"))   # defines REPO and the R library path
 library(ggplot2)
 save_plots <- TRUE; pltsavedir <- file.path(REPO, "figures/out"); dir.create(pltsavedir, recursive = TRUE, showWarnings = FALSE)
@@ -73,7 +73,7 @@ classify_sequence <- function(a1, a2, a3) {
 }
 
 # Load both versions of the data
-base_dir <- file.path(REPO, "external/edgelist/Tripeptide")
+base_dir <- file.path(REPO, "external/network/statistics/Tripeptide")
 
 # Load single node version
 load(file.path(base_dir, "tripeptide_network_stats_single_node.rda"))
