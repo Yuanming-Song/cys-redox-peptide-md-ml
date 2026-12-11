@@ -1,6 +1,6 @@
 # Agent guide
 
-Read `.claude/skills/cys-peptide-paper/SKILL.md` before working in this repository.
+Read `agent/skill/SKILL.md` before working in this repository.
 
 To run the workflow on a user's peptide, use the entry points in this order: `md/run_sequence.sh` (or
 `md/run_list.sh`), `network/run_sequence.sh`, `nhm/run_sequence.sh`, `ml/predict.py`; `run_pipeline.sh` chains them.
